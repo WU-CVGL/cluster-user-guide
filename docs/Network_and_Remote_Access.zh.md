@@ -66,6 +66,8 @@
 <a id="proxies-and-mirrors"></a>
 ## 代理与镜像
 
+选择线路时，先查看[代理状态页 proxy.cvgl.lab](https://proxy.cvgl.lab/)。按客户端使用的协议（HTTP 或 SOCKS5），比较各条线路的当前状态和过去 24 小时的探测成功率。要判断故障是否反复出现，可以查看最近 96 小时或 30 天的历史记录。如果状态页域名无法解析，请参阅[入门指南中的 hosts 条目](Getting_started.zh.md#2-connect-to-the-campus-network)。
+
 辅助服务虚拟机提供 HTTP 和 SOCKS5 代理。在集群内（登录节点、GPU 节点、Determined 任务）使用地址 `192.168.233.8`，在校园网中使用 `10.0.1.68`。每个代理在两个地址上使用相同的一对端口：
 
 | 代理 | 每月流量 | HTTP | SOCKS5 |
@@ -74,19 +76,19 @@
 | Bandwagon 洛杉矶 DC1，CN2 GIA | 2 TB | `28889` | `20089` |
 | Bandwagon 洛杉矶 DC6，CN2 GIA-E | 1 TB | `18889` | `10089` |
 
-例如，在集群内默认代理是 `http://192.168.233.8:59889` 或 `socks5://192.168.233.8:59880`。某个代理很慢或不可用时，换用另一个。每月流量由所有人共享，大文件下载如有国内镜像，请使用镜像。
+例如，在集群内默认代理是 `http://192.168.233.8:59889` 或 `socks5://192.168.233.8:59880`。每月流量由所有人共享，大文件下载如有国内镜像，请使用镜像。
 
 RackNerd 的五个入口共用洛杉矶 DC-03（BGP）出口和每月 12 TB 的流量额度。
 
 | 代理门户中的名称 | 到 RackNerd 的线路 | HTTP | SOCKS5 |
 | :--- | :--- | :--- | :--- |
 | `us-west-racknerd-12tb` | 优先直连，故障时自动切换到备用线路 | `58889` | `50089` |
-| `us-west-racknerd-12tb-cloudflare` | 经 Cloudflare CDN 回源到公网入口 | `61889` | `61089` |
+| `us-west-racknerd-12tb-cdn` | 经 Cloudflare CDN 回源到公网入口 | `61889` | `61089` |
 | `us-west-racknerd-12tb-tunnel` | 通过公开域名接入 Cloudflare Tunnel，回源到 RackNerd | `62889` | `62089` |
-| `us-west-racknerd-12tb-warp` | 从集群经 WARP 接入 Cloudflare，再通过同一条 Tunnel 到达 RackNerd 私网地址 | `63889` | `63089` |
-| `us-west-racknerd-12tb-warp-public` | 从集群经 WARP 访问 RackNerd 公网 IP，绕过 Cloudflare Tunnel（`cloudflared`） | `64889` | `64089` |
+| `us-west-racknerd-12tb-warp-tunnel` | 从集群经 WARP 接入 Cloudflare，再通过同一条 Tunnel 到达 RackNerd 私网地址 | `63889` | `63089` |
+| `us-west-racknerd-12tb-warp` | 从集群经 WARP 访问 RackNerd 公网 IP，绕过 Cloudflare Tunnel（`cloudflared`） | `64889` | `64089` |
 
-要经 WARP 访问 RackNerd 公网 IP，集群任务可使用 `http://192.168.233.8:64889`，校园网客户端可使用 `socks5h://10.0.1.68:64089`。直连优先入口免认证。各条线路的状态及四个固定入口是否需要代理账号，可在[代理门户](https://proxy.cvgl.lab/)查看。
+要经 WARP 访问 RackNerd 公网 IP，集群任务可使用 `http://192.168.233.8:64889`，校园网客户端可使用 `socks5h://10.0.1.68:64089`。直连优先入口免认证。四个固定入口的账号接入信息可在代理门户的**我的接入**中查看。
 
 不要把代理地址写进源代码。把代理变量限制在确有需要的命令或 shell 中：
 
