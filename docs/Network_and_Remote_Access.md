@@ -70,7 +70,7 @@ The supplementary services VM runs HTTP and SOCKS5 proxies. Use the address `192
 
 For example, the default proxy is `http://192.168.233.8:59889` or `socks5://192.168.233.8:59880` on the cluster. If one proxy is slow or fails, use another. Everyone shares the monthly traffic, so use a Chinese mirror for large downloads where one exists.
 
-The four RackNerd entries use the same Los Angeles DC-03 (BGP) exit and share its 12 TB monthly allowance.
+The five RackNerd entries use the same Los Angeles DC-03 (BGP) exit and share its 12 TB monthly allowance.
 
 | Proxy portal entry | Route to RackNerd | HTTP | SOCKS5 |
 | :--- | :--- | :--- | :--- |
@@ -78,8 +78,9 @@ The four RackNerd entries use the same Los Angeles DC-03 (BGP) exit and share it
 | `us-west-racknerd-12tb-cloudflare` | Cloudflare CDN to the public endpoint | `61889` | `61089` |
 | `us-west-racknerd-12tb-tunnel` | Public hostname routed through Cloudflare Tunnel to RackNerd | `62889` | `62089` |
 | `us-west-racknerd-12tb-warp` | WARP from the cluster, then the same Cloudflare Tunnel to a private IP on RackNerd | `63889` | `63089` |
+| `us-west-racknerd-12tb-warp-public` | WARP from the cluster to RackNerd’s public IP, bypassing Cloudflare Tunnel (`cloudflared`) | `64889` | `64089` |
 
-To use the cluster’s WARP client, set your proxy to `http://192.168.233.8:63889` in a cluster task or `socks5h://10.0.1.68:63089` on campus. The direct-first entry accepts connections without credentials. The [proxy portal](https://proxy.cvgl.lab/) shows each route’s status and whether the three fixed routes require a proxy account.
+For WARP to RackNerd’s public IP, use `http://192.168.233.8:64889` in a cluster task or `socks5h://10.0.1.68:64089` on campus. The direct-first entry accepts connections without credentials. The [proxy portal](https://proxy.cvgl.lab/) shows each route’s status and whether the four fixed routes require a proxy account.
 
 Keep proxy addresses out of source code. Scope proxy variables to the command or shell that needs them:
 
