@@ -73,9 +73,19 @@
 | Bandwagon 洛杉矶 DC5，CN2 GIA-E（默认） | 1 TB | `59889` | `59880` |
 | Bandwagon 洛杉矶 DC1，CN2 GIA | 2 TB | `28889` | `20089` |
 | Bandwagon 洛杉矶 DC6，CN2 GIA-E | 1 TB | `18889` | `10089` |
-| RackNerd 洛杉矶 DC-03，BGP | 12 TB | `58889` | `50089` |
 
 例如，在集群内默认代理是 `http://192.168.233.8:59889` 或 `socks5://192.168.233.8:59880`。某个代理很慢或不可用时，换用另一个。每月流量由所有人共享，大文件下载如有国内镜像，请使用镜像。
+
+RackNerd 的四个入口共用洛杉矶 DC-03（BGP）出口和每月 12 TB 的流量额度。
+
+| 代理门户中的名称 | 到 RackNerd 的线路 | HTTP | SOCKS5 |
+| :--- | :--- | :--- | :--- |
+| `us-west-racknerd-12tb` | 优先直连，故障时自动切换到备用线路 | `58889` | `50089` |
+| `us-west-racknerd-12tb-cloudflare` | 经 Cloudflare CDN 回源到公网入口 | `61889` | `61089` |
+| `us-west-racknerd-12tb-tunnel` | 经 Cloudflare Tunnel 连接 RackNerd 上的连接器 | `62889` | `62089` |
+| `us-west-racknerd-12tb-warp` | 经 WARP 私网路由到达 RackNerd | `63889` | `63089` |
+
+WARP 客户端由集群运行。例如，使用这条线路时，集群任务可将代理设为 `http://192.168.233.8:63889`，校园网客户端可使用 `socks5h://10.0.1.68:63089`。直连优先入口免认证。各条线路的状态及三个固定入口是否需要代理账号，可在[代理门户](https://proxy.cvgl.lab/)查看。
 
 不要把代理地址写进源代码。把代理变量限制在确有需要的命令或 shell 中：
 

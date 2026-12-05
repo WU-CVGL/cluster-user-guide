@@ -67,9 +67,19 @@ The supplementary services VM runs HTTP and SOCKS5 proxies. Use the address `192
 | Bandwagon Los Angeles DC5, CN2 GIA-E (default) | 1 TB | `59889` | `59880` |
 | Bandwagon Los Angeles DC1, CN2 GIA | 2 TB | `28889` | `20089` |
 | Bandwagon Los Angeles DC6, CN2 GIA-E | 1 TB | `18889` | `10089` |
-| RackNerd Los Angeles DC-03, BGP | 12 TB | `58889` | `50089` |
 
 For example, the default proxy is `http://192.168.233.8:59889` or `socks5://192.168.233.8:59880` on the cluster. If one proxy is slow or fails, use another. Everyone shares the monthly traffic, so use a Chinese mirror for large downloads where one exists.
+
+The four RackNerd entries use the same Los Angeles DC-03 (BGP) exit and share its 12 TB monthly allowance.
+
+| Proxy portal entry | Route to RackNerd | HTTP | SOCKS5 |
+| :--- | :--- | :--- | :--- |
+| `us-west-racknerd-12tb` | Direct first, with automatic fallback | `58889` | `50089` |
+| `us-west-racknerd-12tb-cloudflare` | Cloudflare CDN to the public endpoint | `61889` | `61089` |
+| `us-west-racknerd-12tb-tunnel` | Cloudflare Tunnel to the connector on RackNerd | `62889` | `62089` |
+| `us-west-racknerd-12tb-warp` | WARP over a private route to RackNerd | `63889` | `63089` |
+
+The cluster runs the WARP client. To use that route, for example, set your proxy to `http://192.168.233.8:63889` in a cluster task or `socks5h://10.0.1.68:63089` on campus. The direct-first entry accepts connections without credentials. The [proxy portal](https://proxy.cvgl.lab/) shows each route’s status and whether the three fixed routes require a proxy account.
 
 Keep proxy addresses out of source code. Scope proxy variables to the command or shell that needs them:
 
