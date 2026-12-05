@@ -76,10 +76,10 @@ The four RackNerd entries use the same Los Angeles DC-03 (BGP) exit and share it
 | :--- | :--- | :--- | :--- |
 | `us-west-racknerd-12tb` | Direct first, with automatic fallback | `58889` | `50089` |
 | `us-west-racknerd-12tb-cloudflare` | Cloudflare CDN to the public endpoint | `61889` | `61089` |
-| `us-west-racknerd-12tb-tunnel` | Cloudflare Tunnel to the connector on RackNerd | `62889` | `62089` |
-| `us-west-racknerd-12tb-warp` | WARP over a private route to RackNerd | `63889` | `63089` |
+| `us-west-racknerd-12tb-tunnel` | Public hostname routed through Cloudflare Tunnel to RackNerd | `62889` | `62089` |
+| `us-west-racknerd-12tb-warp` | WARP from the cluster, then the same Cloudflare Tunnel to a private IP on RackNerd | `63889` | `63089` |
 
-The cluster runs the WARP client. To use that route, for example, set your proxy to `http://192.168.233.8:63889` in a cluster task or `socks5h://10.0.1.68:63089` on campus. The direct-first entry accepts connections without credentials. The [proxy portal](https://proxy.cvgl.lab/) shows each route’s status and whether the three fixed routes require a proxy account.
+To use the cluster’s WARP client, set your proxy to `http://192.168.233.8:63889` in a cluster task or `socks5h://10.0.1.68:63089` on campus. The direct-first entry accepts connections without credentials. The [proxy portal](https://proxy.cvgl.lab/) shows each route’s status and whether the three fixed routes require a proxy account.
 
 Keep proxy addresses out of source code. Scope proxy variables to the command or shell that needs them:
 

@@ -82,10 +82,10 @@ RackNerd 的四个入口共用洛杉矶 DC-03（BGP）出口和每月 12 TB 的�
 | :--- | :--- | :--- | :--- |
 | `us-west-racknerd-12tb` | 优先直连，故障时自动切换到备用线路 | `58889` | `50089` |
 | `us-west-racknerd-12tb-cloudflare` | 经 Cloudflare CDN 回源到公网入口 | `61889` | `61089` |
-| `us-west-racknerd-12tb-tunnel` | 经 Cloudflare Tunnel 连接 RackNerd 上的连接器 | `62889` | `62089` |
-| `us-west-racknerd-12tb-warp` | 经 WARP 私网路由到达 RackNerd | `63889` | `63089` |
+| `us-west-racknerd-12tb-tunnel` | 通过公开域名接入 Cloudflare Tunnel，回源到 RackNerd | `62889` | `62089` |
+| `us-west-racknerd-12tb-warp` | 从集群经 WARP 接入 Cloudflare，再通过同一条 Tunnel 到达 RackNerd 私网地址 | `63889` | `63089` |
 
-WARP 客户端由集群运行。例如，使用这条线路时，集群任务可将代理设为 `http://192.168.233.8:63889`，校园网客户端可使用 `socks5h://10.0.1.68:63089`。直连优先入口免认证。各条线路的状态及三个固定入口是否需要代理账号，可在[代理门户](https://proxy.cvgl.lab/)查看。
+要使用集群的 WARP 客户端，集群任务可将代理设为 `http://192.168.233.8:63889`，校园网客户端可使用 `socks5h://10.0.1.68:63089`。直连优先入口免认证。各条线路的状态及三个固定入口是否需要代理账号，可在[代理门户](https://proxy.cvgl.lab/)查看。
 
 不要把代理地址写进源代码。把代理变量限制在确有需要的命令或 shell 中：
 
