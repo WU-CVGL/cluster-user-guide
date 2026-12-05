@@ -26,10 +26,10 @@
 
 ```text
 10.0.1.67 login.cvgl.lab
-10.0.1.68 cvgl.lab gpu.cvgl.lab harbor.cvgl.lab grafana.cvgl.lab pan.cvgl.lab frp.cvgl.lab wandb.cvgl.lab
+10.0.1.68 cvgl.lab gpu.cvgl.lab harbor.cvgl.lab grafana.cvgl.lab proxy.cvgl.lab pan.cvgl.lab frp.cvgl.lab wandb.cvgl.lab
 ```
 
-这些地址供校园网/VPN 客户端使用。服务容器可能把相同域名解析到不同的内部地址。如果客户端条目失效，请向管理员确认路由和最新地址。
+这些地址供校园网/VPN 客户端使用。在集群内网，代理状态页对应的 hosts 条目是 `192.168.233.8 proxy.cvgl.lab`。服务容器可能把相同域名解析到不同的内部地址。如果客户端条目失效，请向管理员确认路由和最新地址。
 
 hosts 文件的位置和修改方式：
 
