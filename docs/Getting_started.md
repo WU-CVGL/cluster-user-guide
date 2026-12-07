@@ -23,10 +23,10 @@ Connect through the campus network or the university VPN. Use the current VPN in
 
 ```text
 10.0.1.67 login.cvgl.lab
-10.0.1.68 cvgl.lab gpu.cvgl.lab harbor.cvgl.lab grafana.cvgl.lab pan.cvgl.lab frp.cvgl.lab wandb.cvgl.lab
+10.0.1.68 cvgl.lab gpu.cvgl.lab harbor.cvgl.lab grafana.cvgl.lab proxy.cvgl.lab pan.cvgl.lab frp.cvgl.lab wandb.cvgl.lab
 ```
 
-These addresses are for campus/VPN clients. Service containers may resolve the same names to different internal addresses. If the client entries stop working, confirm the route and current addresses with the administrator.
+These addresses are for campus/VPN clients. On the cluster’s private network, the hosts entry for the proxy status page is `192.168.233.8 proxy.cvgl.lab`. Service containers may resolve the same names to different internal addresses. If the client entries stop working, confirm the route and current addresses with the administrator.
 
 To edit the hosts file:
 
