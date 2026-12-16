@@ -78,17 +78,14 @@
 
 例如，在集群内默认代理是 `http://192.168.233.8:59889` 或 `socks5://192.168.233.8:59880`。每月流量由所有人共享，大文件下载如有国内镜像，请使用镜像。
 
-RackNerd 的五个入口共用洛杉矶 DC-03（BGP）出口和每月 12 TB 的流量额度。
+RackNerd 的两个入口共用洛杉矶 DC-03（BGP）出口和每月 12 TB 的流量额度。
 
 | 代理门户中的名称 | 到 RackNerd 的线路 | HTTP | SOCKS5 |
 | :--- | :--- | :--- | :--- |
-| `us-west-racknerd-12tb` | 优先直连，故障时自动切换到备用线路 | `58889` | `50089` |
-| `us-west-racknerd-12tb-cdn` | 经 Cloudflare CDN 回源到公网入口 | `61889` | `61089` |
-| `us-west-racknerd-12tb-tunnel` | 通过公开域名接入 Cloudflare Tunnel，回源到 RackNerd | `62889` | `62089` |
-| `us-west-racknerd-12tb-warp-tunnel` | 从集群经 WARP 接入 Cloudflare，再通过同一条 Tunnel 到达 RackNerd 私网地址 | `63889` | `63089` |
+| `us-west-racknerd-12tb-warp-tunnel` | 从集群经 WARP 接入 Cloudflare，再通过 Cloudflare Tunnel 到达 RackNerd 私网地址 | `63889` | `63089` |
 | `us-west-racknerd-12tb-warp` | 从集群经 WARP 访问 RackNerd 公网 IP，绕过 Cloudflare Tunnel（`cloudflared`） | `64889` | `64089` |
 
-要经 WARP 访问 RackNerd 公网 IP，集群任务可使用 `http://192.168.233.8:64889`，校园网客户端可使用 `socks5h://10.0.1.68:64089`。直连优先入口免认证。四个固定入口的账号接入信息可在代理门户的**我的接入**中查看。
+要经 WARP 访问 RackNerd 公网 IP，集群任务可使用 `http://192.168.233.8:64889`，校园网客户端可使用 `socks5h://10.0.1.68:64089`。两个入口的账号接入信息可在代理门户的**我的接入**中查看。
 
 不要把代理地址写进源代码。把代理变量限制在确有需要的命令或 shell 中：
 
