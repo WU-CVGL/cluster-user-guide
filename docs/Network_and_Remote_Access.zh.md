@@ -82,7 +82,7 @@ RackNerd 的两个入口共用洛杉矶 DC-03（BGP）出口和每月 12 TB 的�
 
 | 代理门户中的名称 | 到 RackNerd 的线路 | HTTP | SOCKS5 |
 | :--- | :--- | :--- | :--- |
-| `us-west-racknerd-12tb-warp-tunnel` | 从集群经 WARP 接入 Cloudflare，再通过 Cloudflare Tunnel 到达 RackNerd 私网地址 | `63889` | `63089` |
+| `us-west-racknerd-12tb-warp-tunnel` | 从集群经 WARP 接入 Cloudflare，再通过 Cloudflare Tunnel 到达 RackNerd 私网地址 | `58889` | `50089` |
 | `us-west-racknerd-12tb-warp` | 从集群经 WARP 访问 RackNerd 公网 IP，绕过 Cloudflare Tunnel（`cloudflared`） | `64889` | `64089` |
 
 要经 WARP 访问 RackNerd 公网 IP，集群任务可使用 `http://192.168.233.8:64889`，校园网客户端可使用 `socks5h://10.0.1.68:64089`。两个入口的账号接入信息可在代理门户的**我的接入**中查看。

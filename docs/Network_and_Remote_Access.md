@@ -76,7 +76,7 @@ Both RackNerd entries use the same Los Angeles DC-03 (BGP) exit and share its 12
 
 | Proxy portal entry | Route to RackNerd | HTTP | SOCKS5 |
 | :--- | :--- | :--- | :--- |
-| `us-west-racknerd-12tb-warp-tunnel` | WARP from the cluster, then Cloudflare Tunnel to a private IP on RackNerd | `63889` | `63089` |
+| `us-west-racknerd-12tb-warp-tunnel` | WARP from the cluster, then Cloudflare Tunnel to a private IP on RackNerd | `58889` | `50089` |
 | `us-west-racknerd-12tb-warp` | WARP from the cluster to RackNerd’s public IP, bypassing Cloudflare Tunnel (`cloudflared`) | `64889` | `64089` |
 
 For WARP to RackNerd’s public IP, use `http://192.168.233.8:64889` in a cluster task or `socks5h://10.0.1.68:64089` on campus. For both routes, check **My access** in the proxy portal for your account’s connection settings.
