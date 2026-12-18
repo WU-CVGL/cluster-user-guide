@@ -147,7 +147,7 @@ Run your code with `/opt/venv/bin/python`, for example `det cmd run '/opt/venv/b
 
 A task without `environment.image` runs in the cluster's default image, `harbor.cvgl.lab/library/pytorch-ngc-dev:0736b6d-tb2.20.0`: Determined's `pytorch-ngc-dev:0736b6d` with TensorBoard 2.20.0.
 
-In every task, pip's default index is the cluster's PyPI cache on the supplementary services VM, at its address on the cluster's 100G LAN (`http://192.168.233.8:5000/index/`; the pool of the s8030 host, which is not on that LAN, uses the campus address `http://10.0.1.68:5000/index/`). It serves a Chinese PyPI mirror, with PyPI as a fallback. The master sets these variables in every task:
+In every task, pip's default index is the cluster's PyPI cache on the supplementary services VM, at its address on the cluster's 100G LAN (`http://192.168.233.8:5000/index/`; the pool of the s8030 host, which is not on that LAN, uses the campus address `http://10.0.1.68:5000/index/`). The cache uses the BFSU mirror. If a version is missing, run `pip install --index-url https://pypi.org/simple/ <package>`. Tasks on the cluster LAN use these defaults.
 
 ```text
 PIP_INDEX_URL=http://192.168.233.8:5000/index/
