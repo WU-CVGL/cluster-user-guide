@@ -158,7 +158,7 @@ ENV DET_PYTHON_EXECUTABLE=/opt/det-python/bin/python
 
 未设置 `environment.image` 的任务运行在集群的默认镜像 `harbor.cvgl.lab/library/pytorch-ngc-dev:0736b6d-tb2.20.0` 中：即 Determined 的 `pytorch-ngc-dev:0736b6d` 加上 TensorBoard 2.20.0。
 
-在每个任务中，pip 的默认索引都是辅助服务虚拟机上的集群 PyPI 缓存，使用其在集群 100G 局域网上的地址（`http://192.168.233.8:5000/index/`；s8030 主机不在该局域网上，其资源池使用校园网地址 `http://10.0.1.68:5000/index/`）。它提供一个国内 PyPI 镜像，并以 PyPI 作为后备。master 在每个任务中设置以下变量：
+在每个任务中，pip 的默认索引都是辅助服务虚拟机上的集群 PyPI 缓存，使用其在集群 100G 局域网上的地址（`http://192.168.233.8:5000/index/`；s8030 主机不在该局域网上，其资源池使用校园网地址 `http://10.0.1.68:5000/index/`）。缓存使用北外镜像。若镜像缺少所需版本，可单独运行 `pip install --index-url https://pypi.org/simple/ <package>`。集群内网默认使用以下设置。
 
 ```text
 PIP_INDEX_URL=http://192.168.233.8:5000/index/
